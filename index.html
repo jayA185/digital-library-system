@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Book River - Indian Digital Library</title>
+<!-- Google Fonts: Outfit (modern sans-serif), Lora (editorial serif) & Playfair Display (premium headings) -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<!-- Link to Standalone Premium Stylesheet -->
+<link rel="stylesheet" href="style.css">
+<!-- Link to Standalone Interactivity Script -->
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- ─── 0. REDESIGNED IMMERSIVE GATEKEEPER ─── -->
+<div class="gatekeeper-screen" id="gatekeeperScreen">
+
+  <!-- Animated floating orbs -->
+  <div class="gate-orbs" aria-hidden="true">
+    <div class="gate-orb gate-orb1"></div>
+    <div class="gate-orb gate-orb2"></div>
+    <div class="gate-orb gate-orb3"></div>
+  </div>
+
+  <!-- Left: Immersive Brand Showcase -->
+  <div class="gate-showcase">
+
+    <div class="gate-showcase-logo">
+      <div class="gate-logo-animated"><span>🌊</span></div>
+      <div>
+        <div class="gate-showcase-brand">The Book River</div>
+        <div class="gate-showcase-tagline">Indian Digital Library</div>
+      </div>
+    </div>
+
+    <div class="gate-showcase-body">
+      <div class="gate-floating-books" aria-hidden="true">
+        <div class="gate-book gb1"><div class="gate-book-inner" style="background:#0d5c75;">📚</div></div>
+        <div class="gate-book gb2"><div class="gate-book-inner" style="background:#f26f21;">🕉️</div></div>
+        <div class="gate-book gb3"><div class="gate-book-inner" style="background:#dfb236;">🚀</div></div>
+        <div class="gate-book gb4"><div class="gate-book-inner" style="background:#1b7a43;">✍️</div></div>
+        <div class="gate-book gb5"><div class="gate-book-inner" style="background:#5c1a3a;">🌺</div></div>
+        <div class="gate-book gb6"><div class="gate-book-inner" style="background:#c23b22;">🦚</div></div>
+      </div>
+
+      <div class="gate-quote-box">
+        <div class="gate-quote-ornament">❝</div>
+        <div class="gate-sanskrit-quote" id="gateQuoteText">विद्या ददाति विनयम्</div>
+        <div class="gate-quote-translation" id="gateQuoteTrans">Knowledge gives humility; humility leads to merit.</div>
+      </div>
+
+      <h1 class="gate-showcase-title">India's Royal Sanctuary<br>of <span class="gate-title-accent">Digital Wisdom</span></h1>
+
+      <div class="gate-features-list">
+        <div class="gate-feature-item"><span>📖</span> 15,000+ Indian Treatises</div>
+        <div class="gate-feature-item"><span>🌐</span> 8 Regional Languages</div>
+        <div class="gate-feature-item"><span>🎓</span> Digital Library Card</div>
+        <div class="gate-feature-item"><span>🔖</span> Smart E-Reader Built-in</div>
+      </div>
+    </div>
+
+    <div class="gate-showcase-footer">
+      <span>🇮🇳 Made Proudly in India</span>
+      <span>·</span>
+      <span>🔒 Safe &amp; Secure</span>
+    </div>
+  </div>
+
+  <!-- Right: Premium Auth Panel -->
+  <div class="gate-auth-panel">
+    <div class="gate-card-box">
+
+      <div class="auth-tab-switcher" id="authTabSwitcher">
+        <button class="auth-tab-btn active" id="tabBtnLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab-btn" id="tabBtnSignup" onclick="switchAuthTab('signup')">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-panel-view active" id="authViewLogin">
+        <div class="gate-auth-header">
+          <div class="gate-auth-avatar">🙏</div>
+          <h2 class="gate-auth-title">Welcome Back</h2>
+          <p class="gate-auth-subtitle">Sign in to your library sanctuary</p>
+        </div>
+
+        <div class="role-selector" id="loginRoleSelector">
+          <button class="role-btn active" id="roleBtnStudent" onclick="selectRole('student')">🎓 Student</button>
+          <button class="role-btn" id="roleBtnAdmin" onclick="selectRole('admin')">🛡️ Admin</button>
+        </div>
+
+        <div class="form-group" style="margin-top:20px;">
+          <label class="form-label">Email Address</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">📧</span>
+            <input class="form-input" type="email" id="loginEmail" placeholder="e.g. rahul@student.in" autocomplete="email">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-wrapper" style="position:relative;">
+            <span class="form-input-icon">🔒</span>
+            <input class="form-input" type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin(event)">
+            <button type="button" class="pwd-toggle" onclick="togglePwd('loginPassword', this)">👁️</button>
+          </div>
+        </div>
+
+        <div id="loginError" class="auth-error-msg" style="display:none;"></div>
+
+        <button class="gate-signin-btn" id="loginBtn" onclick="doLogin(event)">
+          <span>Enter the Library</span> <span>→</span>
+        </button>
+
+        <button class="forgot-link" onclick="switchAuthTab('forgot')">Forgot password? Reset here →</button>
+
+        <div class="demo-hint">
+          <div class="demo-hint-label">✨ Demo Credentials</div>
+          <div class="demo-hint-row"><strong>🎓</strong> rahul@student.in / student123</div>
+          <div class="demo-hint-row"><strong>🛡️</strong> admin@bookriver.in / admin123</div>
+        </div>
+      </div>
+
+      <!-- SIGNUP -->
+      <div class="auth-panel-view" id="authViewSignup">
+        <div class="gate-auth-header">
+          <div class="gate-auth-avatar">🌊</div>
+          <h2 class="gate-auth-title">Join the River</h2>
+          <p class="gate-auth-subtitle">Create your student library account</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">👤</span>
+            <input class="form-input" type="text" id="signupName" placeholder="e.g. Ananya Sharma" autocomplete="name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">📧</span>
+            <input class="form-input" type="email" id="signupEmail" placeholder="e.g. ananya@student.in" autocomplete="email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">📱</span>
+            <input class="form-input" type="tel" id="signupPhone" placeholder="10-digit mobile number" maxlength="10">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-wrapper" style="position:relative;">
+            <span class="form-input-icon">🔒</span>
+            <input class="form-input" type="password" id="signupPassword" placeholder="Min 6 characters" autocomplete="new-password">
+            <button type="button" class="pwd-toggle" onclick="togglePwd('signupPassword', this)">👁️</button>
+          </div>
+        </div>
+
+        <div id="signupError" class="auth-error-msg" style="display:none;"></div>
+        <div id="signupSuccess" class="auth-success-msg" style="display:none;"></div>
+
+        <button class="gate-signin-btn" id="signupBtn" onclick="doSignup(event)">
+          <span>Create My Account</span> <span>→</span>
+        </button>
+      </div>
+
+      <!-- FORGOT PASSWORD -->
+      <div class="auth-panel-view" id="authViewForgot">
+        <div class="gate-auth-header">
+          <div class="gate-auth-avatar">🔑</div>
+          <h2 class="gate-auth-title">Reset Password</h2>
+          <p class="gate-auth-subtitle">We'll send a verification code to your email</p>
+        </div>
+
+        <div id="forgotStep1" class="forgot-step active">
+          <div class="form-group">
+            <label class="form-label">Registered Email</label>
+            <div class="form-input-wrapper">
+              <span class="form-input-icon">📧</span>
+              <input class="form-input" type="email" id="forgotEmail" placeholder="Enter your registered email">
+            </div>
+          </div>
+          <div id="forgotEmailError" class="auth-error-msg" style="display:none;"></div>
+          <button class="gate-signin-btn" onclick="doForgotPassword(event)" style="margin-top:8px;">
+            <span>Send OTP Code</span> <span>📲</span>
+          </button>
+        </div>
+
+        <div id="forgotStep2" class="forgot-step">
+          <p style="font-size:13px; color:hsl(var(--text-secondary-raw)); margin-bottom:16px; line-height:1.5; text-align:center;">
+            OTP sent to <strong id="forgotEmailDisplay"></strong>.<br>
+            <span style="color:hsl(var(--accent-raw)); font-weight:700;" id="forgotOtpHint"></span>
+          </p>
+          <div class="form-group">
+            <label class="form-label">6-Digit OTP Code</label>
+            <div class="form-input-wrapper">
+              <span class="form-input-icon">🔢</span>
+              <input class="form-input" type="text" id="forgotOtp" placeholder="Enter OTP" maxlength="6" style="letter-spacing:3px; font-weight:700; text-align:center;">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">New Password</label>
+            <div class="form-input-wrapper" style="position:relative;">
+              <span class="form-input-icon">🔒</span>
+              <input class="form-input" type="password" id="forgotNewPwd" placeholder="Min 6 characters">
+              <button type="button" class="pwd-toggle" onclick="togglePwd('forgotNewPwd', this)">👁️</button>
+            </div>
+          </div>
+          <div id="forgotStep2Error" class="auth-error-msg" style="display:none;"></div>
+          <div id="forgotStep2Success" class="auth-success-msg" style="display:none;"></div>
+          <button class="gate-signin-btn" onclick="doResetPassword(event)" style="margin-top:8px;">
+            <span>Reset Password</span> <span>✅</span>
+          </button>
+        </div>
+
+        <button class="forgot-link" onclick="switchAuthTab('login')" style="margin-top:16px;">← Back to Sign In</button>
+      </div>
+
+      <!-- Guest Bypass -->
+      <button class="guest-bypass-btn" onclick="bypassGatekeeper()">Browse as Guest (read-only) →</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- ─── NAVBAR (STICKY DOCK) ─── -->
+<nav>
+  <a class="nav-brand" onclick="switchTab('browseTab')">
+    <div class="nav-logo-circle">🌊</div>
+    <div class="nav-title-group">
+      <div class="nav-title">The Book River</div>
+      <div class="nav-subtitle">Indian Digital Library</div>
+    </div>
+  </a>
+  
+  <div class="nav-links">
+    <button class="nav-link active" onclick="switchTab('browseTab', event)">Browse Collection</button>
+    <button class="nav-link" onclick="switchTab('issueTab', event)">Issue &amp; Return</button>
+    <button class="nav-link" onclick="switchTab('txnTab', event)">Recent Register</button>
+    <button class="nav-link" onclick="switchTab('cardTab', event)">🪪 My Library Card</button>
+  </div>
+  
+  <div class="nav-actions">
+    <!-- Theme Switcher Button -->
+    <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌞</button>
+    
+    <!-- User Dropdown Session Container -->
+    <div class="auth-nav-container" id="authNavContainer">
+      <button class="nav-login-btn" onclick="openLoginModal()">Sign In</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── VIEW TAB 1: BROWSE COLLECTION ─── -->
+<div id="browseTab" class="tab-content active">
+  <!-- DYNAMIC HERO SECTION -->
+  <section class="hero">
+    <div class="hero-badge">🕉️ &nbsp;Preserving ancient systems of Indian insight</div>
+    <h1>Flow into the Endless<br>River of <span class="teal-highlight">Knowledge</span></h1>
+    <p>Discover classical treatises, regional Sanskrit scriptures, business leadership secrets, and modern Indian narratives. Access the ultimate digital river.</p>
+    
+    <!-- Search Dock -->
+    <div class="search-wrap">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by title, author, genre or language…" oninput="handleSearch()" onfocus="showSuggestions()" onblur="hideSuggestions()">
+        <button class="search-btn" onclick="doSearch()">Search</button>
+      </div>
+      <div class="search-suggestions" id="suggestions">
+        <div class="suggestion-item" onmousedown="selectSuggestion('Gitanjali')">✍️ Gitanjali — Rabindranath Tagore</div>
+        <div class="suggestion-item" onmousedown="selectSuggestion('Wings of Fire')">🚀 Wings of Fire — A.P.J. Abdul Kalam</div>
+        <div class="suggestion-item" onmousedown="selectSuggestion('Chanakya')">🌱 Corporate Chanakya — Radhakrishnan Pillai</div>
+        <div class="suggestion-item" onmousedown="selectSuggestion('Scion')">🏛️ Scion of Ikshvaku — Amish Tripathi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTERS BAR -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number" data-count="15420" id="s1">0</span>
+      <span class="stat-label">Indian Treatises</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" data-count="5680" id="s2">0</span>
+      <span class="stat-label">Active Readers</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" data-count="1245" id="s3">0</span>
+      <span class="stat-label">Borrowed Today</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number" data-count="8" id="s4">0</span>
+      <span class="stat-label">Languages</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES SELECTOR -->
+  <section class="section reveal" id="categories-section" style="padding-top: 20px;">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-title-icon">🏷️</span>
+        <h2 class="section-title">Explore Categories</h2>
+      </div>
+      <a class="section-link" href="#" onclick="resetFilter(); return false;">Clear All Filters</a>
+    </div>
+    <div class="categories-grid" id="categoriesGrid"></div>
+  </section>
+
+  <!-- LITERATURE CATALOG GRID -->
+  <section class="section reveal" id="books-section" style="padding-top: 0;">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-title-icon">📚</span>
+        <h2 class="section-title" id="booksHeading">Featured Indian Literature</h2>
+      </div>
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <button class="submit-btn issue-submit" style="width: auto; margin-top: 0; padding: 10px 20px; font-size: 13px;" onclick="openAddBookModal()">+ Add Treatise</button>
+        <span class="section-link" onclick="resetFilter();" style="cursor:pointer;">Reset Catalog</span>
+      </div>
+    </div>
+    <div class="books-grid" id="booksGrid"></div>
+  </section>
+</div>
+
+<!-- ─── VIEW TAB 2: DIGITAL BORROW & RETURN ─── -->
+<div id="issueTab" class="tab-content">
+  <section class="issue-section reveal" style="border: none; background: transparent; padding-top: 130px;">
+    <div class="section-header" style="margin-bottom: 40px; border-bottom: 2px solid hsl(var(--border-raw)); padding-bottom: 16px;">
+      <div class="section-title-wrap">
+        <span class="section-title-icon">📤</span>
+        <h2 class="section-title">Digital Check-Out &amp; Return Center</h2>
+      </div>
+    </div>
+    
+    <div class="issue-grid">
+      <!-- Issue Form Panel -->
+      <div class="issue-panel">
+        <div class="panel-header">
+          <div class="panel-icon issue-icon">📤</div>
+          <div>
+            <div class="panel-title">Issue a Treatise</div>
+            <div class="panel-subtitle">Instant digital check-out (14-day hold)</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Member ID</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">👤</span>
+            <input class="form-input" type="text" id="issueMemId" placeholder="Sign In to auto-fill or enter BR-XXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Select Book from Catalog</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">📕</span>
+            <select class="form-select" id="issueSelect">
+              <option value="">— Choose a Book —</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Or Type Custom Title</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">✍️</span>
+            <input class="form-input" type="text" id="issueBook" placeholder="Title of the treatise">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expected Return Date</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">📅</span>
+            <input class="form-input" type="date" id="issueDue">
+          </div>
+        </div>
+        <button class="submit-btn issue-submit" onclick="issueBook(event)">Request Issue 📤</button>
+      </div>
+
+      <!-- Return Form Panel -->
+      <div class="issue-panel">
+        <div class="panel-header">
+          <div class="panel-icon return-icon">📥</div>
+          <div>
+            <div class="panel-title">Process a Return</div>
+            <div class="panel-subtitle">Settle dues & check return condition</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Member ID</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">👤</span>
+            <input class="form-input" type="text" id="returnMemId" placeholder="BR-XXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Active Transaction ID</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">🔑</span>
+            <input class="form-input" type="text" id="returnTxn" placeholder="e.g. TXN-0042">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Condition of Book</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">🛡️</span>
+            <select class="form-select" id="returnCondition" onchange="checkFineEstimation()">
+              <option value="pristine">Pristine — Excellent state (₹0 Fine)</option>
+              <option value="minor">Minor Wear — Soft bends (₹0 Fine)</option>
+              <option value="damaged">Damaged — Pages torn/stained (₹50 Fine applies)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Return Date</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">📅</span>
+            <input class="form-input" type="date" id="returnDate">
+          </div>
+        </div>
+        
+        <!-- Fine Warning Notice -->
+        <div id="fineWarningNotice" style="display:none; padding:12px 16px; margin-bottom:15px; border-radius: var(--radius-sm); background: var(--danger-light); color: var(--danger); font-size:13px; font-weight:600; border:1px solid rgba(194,59,34,0.15)">
+          ⚠️ Damaged condition selected. A fine of <strong>₹50.00</strong> will be calculated. Settle securely via UPI scan.
+        </div>
+        
+        <button class="submit-btn return-submit" onclick="returnBook(event)">Process Return 📥</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ─── VIEW TAB 3: LIBRARY REGISTER LOGS ─── -->
+<div id="txnTab" class="tab-content">
+  <section class="section reveal" style="padding-top: 130px;">
+    <div class="section-header" style="border-bottom: 2px solid hsl(var(--border-raw)); padding-bottom: 16px; margin-bottom: 40px;">
+      <div class="section-title-wrap">
+        <span class="section-title-icon">🏛️</span>
+        <h2 class="section-title">Global Library Register Log</h2>
+      </div>
+    </div>
+    
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Txn ID</th>
+            <th>Treatise Title</th>
+            <th>Borrower</th>
+            <th>Issued Date</th>
+            <th>Due Date</th>
+            <th>Register Status</th>
+          </tr>
+        </thead>
+        <tbody id="txnTable"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ─── VIEW TAB 4: MY LIBRARY CARD ─── -->
+<div id="cardTab" class="tab-content">
+  <section class="section reveal" style="padding-top: 130px;">
+    <div class="section-header" style="border-bottom: 2px solid hsl(var(--border-raw)); padding-bottom: 16px; margin-bottom: 40px;">
+      <div class="section-title-wrap">
+        <span class="section-title-icon">🪪</span>
+        <h2 class="section-title">My Digital Library Card</h2>
+      </div>
+      <div style="display:flex; gap:12px;">
+        <button class="submit-btn issue-submit" style="width:auto; margin-top:0; padding:10px 20px; font-size:13px;" onclick="printLibraryCard()">🖨️ Print Card</button>
+        <button class="submit-btn" style="width:auto; margin-top:0; padding:10px 20px; font-size:13px; background: hsl(var(--accent-raw));" onclick="downloadLibraryCard()">⬇️ Download</button>
+      </div>
+    </div>
+
+    <!-- 3D Flip Card -->
+    <div class="lib-card-scene" onclick="flipLibraryCard()" title="Click to flip card">
+      <div class="lib-card-3d" id="libCard3d">
+
+        <!-- FRONT FACE -->
+        <div class="lib-card-face lib-card-front">
+          <div class="lib-card-header-strip"></div>
+          <div class="lib-card-top">
+            <div class="lib-card-logo-wrap">
+              <div class="lib-card-logo">🌊</div>
+              <div>
+                <div class="lib-card-org">THE BOOK RIVER</div>
+                <div class="lib-card-org-sub">Indian Digital Library</div>
+              </div>
+            </div>
+            <div class="lib-card-validity" id="lcValidity">Valid: 2026–2027</div>
+          </div>
+
+          <div class="lib-card-body">
+            <div class="lib-card-avatar" id="lcAvatar">🙏</div>
+            <div class="lib-card-info">
+              <div class="lib-card-name" id="lcName">Guest Reader</div>
+              <div class="lib-card-role" id="lcRole">Browse Only</div>
+              <div class="lib-card-details">
+                <div class="lib-card-detail-row">
+                  <span class="lib-card-detail-label">MEMBER ID</span>
+                  <span class="lib-card-detail-val" id="lcMemberId">—</span>
+                </div>
+                <div class="lib-card-detail-row">
+                  <span class="lib-card-detail-label">EMAIL</span>
+                  <span class="lib-card-detail-val" id="lcEmail">—</span>
+                </div>
+                <div class="lib-card-detail-row">
+                  <span class="lib-card-detail-label">ISSUED ON</span>
+                  <span class="lib-card-detail-val" id="lcIssued">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chip -->
+          <div class="lib-card-chip"><div class="lib-card-chip-inner"></div></div>
+
+          <div class="lib-card-barcode-strip" id="lcBarcode">
+            <svg id="lcBarcodeSvg" width="200" height="44" viewBox="0 0 200 44"></svg>
+            <span class="lib-card-barcode-num" id="lcBarcodeNum">BR-00000</span>
+          </div>
+
+          <div class="lib-card-flip-hint">Click to flip →</div>
+        </div>
+
+        <!-- BACK FACE -->
+        <div class="lib-card-face lib-card-back">
+          <div class="lib-card-back-stripe"></div>
+          <div class="lib-card-back-content">
+            <div class="lib-card-qr-section">
+              <canvas id="lcQrCanvas" width="120" height="120" style="border-radius:8px;"></canvas>
+              <div class="lib-card-qr-label">Scan QR</div>
+            </div>
+            <div class="lib-card-back-info">
+              <div class="lib-card-back-title">📊 Reading Stats</div>
+              <div class="lib-card-back-stat">
+                <span class="lib-back-stat-num" id="lcBooksIssued">0</span>
+                <span class="lib-back-stat-label">Books Currently Issued</span>
+              </div>
+              <div class="lib-card-back-stat">
+                <span class="lib-back-stat-num" id="lcBooksReturned">0</span>
+                <span class="lib-back-stat-label">Books Returned</span>
+              </div>
+              <div class="lib-card-back-stat">
+                <span class="lib-back-stat-num" id="lcBooksOverdue">0</span>
+                <span class="lib-back-stat-label">Overdue Books</span>
+              </div>
+              <div class="lib-card-back-terms">This card is issued by The Book River Digital Library. Valid for one academic year. Subject to library rules & regulations.</div>
+            </div>
+          </div>
+          <div class="lib-card-back-logo">🌊 The Book River · Indian Digital Library · © 2026</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Active Loans Section -->
+    <div style="margin-top: 48px;">
+      <div class="section-header" style="border-bottom: 2px solid hsl(var(--border-raw)); padding-bottom: 14px; margin-bottom: 28px;">
+        <div class="section-title-wrap">
+          <span class="section-title-icon">📖</span>
+          <h3 class="section-title" style="font-size:24px;">Active Loans</h3>
+        </div>
+      </div>
+      <div class="card-loans-grid" id="cardActiveLoansList">
+        <div class="card-loan-empty">📖 Sign in to see your borrowed books</div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- ─── DYNAMIC INTERACTIVE OVERLAYS & MODALS ─── -->
+
+<!-- 1. ISSUE CONFIRM MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Issue Book</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-book-preview" id="modalPreview"></div>
+    <div class="form-group">
+      <label class="form-label">Your Member ID</label>
+      <div class="form-input-wrapper">
+        <span class="form-input-icon">👤</span>
+        <input class="form-input" type="text" id="modalMemId" placeholder="BR-XXXXX">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Return Threshold Date</label>
+      <div class="form-input-wrapper">
+        <span class="form-input-icon">📅</span>
+        <input class="form-input" type="date" id="modalDue">
+      </div>
+    </div>
+    <button class="submit-btn issue-submit" onclick="confirmIssue(event)" style="margin-top:20px;">Confirm Digital Issue 📤</button>
+  </div>
+</div>
+
+<!-- 2. NAVBAR SIGN IN MODAL -->
+<div class="modal-overlay" id="loginModalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-header">
+      <div class="modal-title">Sign In to Library</div>
+      <button class="modal-close" onclick="closeLoginModal()">✕</button>
+    </div>
+
+    <div class="auth-tab-switcher" style="margin-bottom:20px;">
+      <button class="auth-tab-btn active" id="modalTabBtnLogin" onclick="switchModalTab('login')">Sign In</button>
+      <button class="auth-tab-btn" id="modalTabBtnSignup" onclick="switchModalTab('signup')">Register</button>
+    </div>
+
+    <!-- Modal Login -->
+    <div id="modalViewLogin" class="auth-panel-view active">
+      <div class="role-selector" id="modalLoginRoleSelector">
+        <button class="role-btn active" id="modalRoleBtnStudent" onclick="selectModalRole('student')">🎓 Student</button>
+        <button class="role-btn" id="modalRoleBtnAdmin" onclick="selectModalRole('admin')">🛡️ Admin</button>
+      </div>
+      <div class="form-group" style="margin-top:16px;">
+        <label class="form-label">Email Address</label>
+        <div class="form-input-wrapper">
+          <span class="form-input-icon">📧</span>
+          <input class="form-input" type="email" id="modalLoginEmail" placeholder="e.g. rahul@student.in">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="form-input-wrapper" style="position:relative;">
+          <span class="form-input-icon">🔒</span>
+          <input class="form-input" type="password" id="modalLoginPassword" placeholder="Enter your password" onkeydown="if(event.key==='Enter') doModalLogin(event)">
+          <button type="button" class="pwd-toggle" onclick="togglePwd('modalLoginPassword', this)">👁️</button>
+        </div>
+      </div>
+      <div id="modalLoginError" class="auth-error-msg" style="display:none;"></div>
+      <button class="submit-btn issue-submit" onclick="doModalLogin(event)" style="margin-top:6px; height:50px;">Sign In 🔓</button>
+      <button class="forgot-link" onclick="switchModalTab('forgot')">Forgot password? →</button>
+      <div class="demo-hint"><strong>Demo:</strong> rahul@student.in / student123</div>
+    </div>
+
+    <!-- Modal Signup -->
+    <div id="modalViewSignup" class="auth-panel-view">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <div class="form-input-wrapper">
+          <span class="form-input-icon">👤</span>
+          <input class="form-input" type="text" id="modalSignupName" placeholder="e.g. Ananya Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="form-input-wrapper">
+          <span class="form-input-icon">📧</span>
+          <input class="form-input" type="email" id="modalSignupEmail" placeholder="e.g. ananya@student.in">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mobile Number</label>
+        <div class="form-input-wrapper">
+          <span class="form-input-icon">📱</span>
+          <input class="form-input" type="tel" id="modalSignupPhone" placeholder="10-digit mobile" maxlength="10">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="form-input-wrapper" style="position:relative;">
+          <span class="form-input-icon">🔒</span>
+          <input class="form-input" type="password" id="modalSignupPassword" placeholder="Min 6 characters">
+          <button type="button" class="pwd-toggle" onclick="togglePwd('modalSignupPassword', this)">👁️</button>
+        </div>
+      </div>
+      <div id="modalSignupError" class="auth-error-msg" style="display:none;"></div>
+      <div id="modalSignupSuccess" class="auth-success-msg" style="display:none;"></div>
+      <button class="submit-btn issue-submit" onclick="doModalSignup(event)" style="margin-top:6px; height:50px;">Create Account 🎓</button>
+    </div>
+
+    <!-- Modal Forgot Password -->
+    <div id="modalViewForgot" class="auth-panel-view">
+      <div id="modalForgotStep1" class="forgot-step active">
+        <p style="font-size:13px; color:hsl(var(--text-secondary-raw)); margin-bottom:16px; line-height:1.5;">Enter your registered email to receive an OTP code.</p>
+        <div class="form-group">
+          <label class="form-label">Registered Email</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">📧</span>
+            <input class="form-input" type="email" id="modalForgotEmail" placeholder="Enter registered email">
+          </div>
+        </div>
+        <div id="modalForgotError" class="auth-error-msg" style="display:none;"></div>
+        <button class="submit-btn issue-submit" onclick="doModalForgot(event)" style="margin-top:8px; height:50px;">Send OTP 📲</button>
+      </div>
+      <div id="modalForgotStep2" class="forgot-step">
+        <p style="font-size:13px; color:hsl(var(--text-secondary-raw)); margin-bottom:16px; line-height:1.5; text-align:center;">
+          OTP sent to <strong id="modalForgotEmailDisplay"></strong><br>
+          <span id="modalForgotOtpHint" style="color:hsl(var(--accent-raw)); font-weight:700;"></span>
+        </p>
+        <div class="form-group">
+          <label class="form-label">OTP Code</label>
+          <div class="form-input-wrapper">
+            <span class="form-input-icon">🔢</span>
+            <input class="form-input" type="text" id="modalForgotOtp" placeholder="6-digit OTP" maxlength="6" style="letter-spacing:3px; font-weight:700; text-align:center;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">New Password</label>
+          <div class="form-input-wrapper" style="position:relative;">
+            <span class="form-input-icon">🔒</span>
+            <input class="form-input" type="password" id="modalForgotNewPwd" placeholder="Min 6 characters">
+            <button type="button" class="pwd-toggle" onclick="togglePwd('modalForgotNewPwd', this)">👁️</button>
+          </div>
+        </div>
+        <div id="modalForgotStep2Error" class="auth-error-msg" style="display:none;"></div>
+        <div id="modalForgotStep2Success" class="auth-success-msg" style="display:none;"></div>
+        <button class="submit-btn issue-submit" onclick="doModalReset(event)" style="margin-top:8px; height:50px;">Reset Password ✅</button>
+      </div>
+      <button class="forgot-link" onclick="switchModalTab('login')" style="margin-top:16px;">← Back to Sign In</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. UPI QR PAYMENT MODAL -->
+<div class="modal-overlay" id="upiModalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Settle Dues via UPI</div>
+      <button class="modal-close" onclick="closeUpiModal()">✕</button>
+    </div>
+    
+    <div class="upi-payment-wrap" id="upiFlow">
+      <p class="upi-info">Book damage penalty settlement</p>
+      <div class="upi-amount">₹50.00</div>
+      
+      <div class="upi-qr-box">
+        <svg class="upi-qr-image" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="#ffffff"/>
+          <path d="M5,5 h20 v20 h-20 z M10,10 h10 v10 h-10 z" fill="#000000"/>
+          <path d="M75,5 h20 v20 h-20 z M80,10 h10 v10 h-10 z" fill="#000000"/>
+          <path d="M5,75 h20 v20 h-20 z M10,80 h10 v10 h-10 z" fill="#000000"/>
+          <path d="M35,5 h10 v5 h-10 z M50,5 h15 v5 h-15 z M35,15 h5 v10 h-5 z M45,20 h10 v5 h-10 z M65,10 h5 v15 h-5 z M85,35 h10 v5 h-10 z M75,45 h5 v10 h-5 z" fill="#0c5c64"/>
+          <path d="M5,35 h15 v5 h-15 z M15,45 h5 v15 h-5 z M25,35 h10 v5 h-10 z M30,50 h15 v5 h-15 z M50,35 h5 v15 h-5 z M60,40 h10 v5 h-10 z M60,50 h5 v10 h-5 z" fill="#f26f21"/>
+          <path d="M35,65 h10 v5 h-10 z M50,60 h15 v5 h-15 z M35,75 h5 v10 h-5 z M45,80 h10 v5 h-10 z M65,70 h5 v15 h-5 z M85,75 h10 v5 h-10 z M75,85 h5 v10 h-5 z" fill="#000000"/>
+          <rect x="38" y="38" width="24" height="24" rx="4" fill="#ffffff" stroke="#f26f21" stroke-width="1.5"/>
+          <text x="50" y="52" font-family="'Outfit', sans-serif" font-size="10" font-weight="800" fill="#0c5c64" text-anchor="middle">UPI</text>
+        </svg>
+      </div>
+      
+      <p style="font-size: 12px; color: hsl(var(--text-secondary-raw)); line-height: 1.5; margin-bottom: 20px;">
+        Scan the QR code with any UPI App (GPay, PhonePe, Paytm, BHIM) to settle your fine, or click the mock button below.
+      </p>
+      
+      <div class="upi-payment-status">
+        <div class="upi-payment-spinner"></div>
+        <span>Awaiting phone confirmation...</span>
+      </div>
+      
+      <button class="submit-btn issue-submit" onclick="simulateUpiSuccess()" style="margin-top: 20px;">Simulate Successful UPI Payment 💸</button>
+    </div>
+
+    <!-- Success Screen Overlay -->
+    <div class="success-checkmark-wrapper" id="upiSuccessScreen">
+      <div class="success-checkmark">✓</div>
+      <h3 style="font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--success); margin-bottom: 8px;">Payment Successful!</h3>
+      <p style="font-size: 14px; color: hsl(var(--text-secondary-raw)); margin-bottom: 20px;">Transaction completed securely via UPI. Fine has been cleared.</p>
+      <button class="submit-btn issue-submit" onclick="finalizeFineReturn()" style="max-width: 200px; background: var(--success);">Close Panel</button>
+    </div>
+  </div>
+</div>
+
+<!-- 4. DYNAMIC INTERACTIVE E-READER -->
+<div class="modal-overlay" id="readerModalOverlay">
+  <div class="modal reader-modal">
+    <div class="reader-header">
+      <div>
+        <h3 id="readerBookTitle" style="font-family: var(--font-display); font-size: 20px; font-weight: 800; color: hsl(var(--text-primary-raw));">Treatise Title</h3>
+        <p id="readerBookAuthor" style="font-size: 13px; color: hsl(var(--text-secondary-raw)); font-weight: 500;">Author Name</p>
+      </div>
+      
+      <div class="reader-controls">
+        <button class="reader-ctrl-btn" onclick="adjustReaderFont(-1)">A-</button>
+        <button class="reader-ctrl-btn" onclick="adjustReaderFont(1)">A+</button>
+        <select class="form-select" id="readerThemeSelect" onchange="changeReaderTheme(this.value)" style="padding: 6px 30px 6px 12px; font-size: 12px; border-width: 1px; border-radius: var(--radius-sm); width: 120px;">
+          <option value="parchment">📜 Parchment</option>
+          <option value="paper">📄 Paper White</option>
+          <option value="charcoal">🕶️ Dark Carbon</option>
+        </select>
+        <button class="modal-close" onclick="closeReaderModal()">✕</button>
+      </div>
+    </div>
+    
+    <div class="reader-body-wrap reader-theme-parchment" id="readerBody">
+      <div class="reader-content-page" id="readerContentArea"></div>
+      <div class="reader-page-num" id="readerPageIndicator">Page 1 of 3</div>
+    </div>
+    
+    <div class="reader-footer">
+      <button class="book-btn" id="readerPrevBtn" onclick="navigateReaderPage(-1)" style="padding: 8px 16px; border-radius: var(--radius-sm); max-width: 100px;">Previous</button>
+      
+      <div class="reader-progress-bar-container">
+        <div class="reader-progress-bar" id="readerProgressBar"></div>
+      </div>
+      
+      <button class="book-btn" id="readerNextBtn" onclick="navigateReaderPage(1)" style="padding: 8px 16px; border-radius: var(--radius-sm); max-width: 100px;">Next Page</button>
+    </div>
+  </div>
+</div>
+
+<!-- 5. ADD TREATISE TO CATALOG MODAL -->
+<div class="modal-overlay" id="addBookModalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" style="max-width: 580px;">
+    <div class="modal-header">
+      <div class="modal-title">Add New Treatise</div>
+      <button class="modal-close" onclick="closeAddBookModal()">✕</button>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Treatise Title</label>
+      <div class="form-input-wrapper">
+        <span class="form-input-icon">📕</span>
+        <input class="form-input" type="text" id="addTitle" placeholder="e.g. Shakuntala">
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Author Name</label>
+      <div class="form-input-wrapper">
+        <span class="form-input-icon">👤</span>
+        <input class="form-input" type="text" id="addAuthor" placeholder="e.g. Kalidasa">
+      </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div class="form-group">
+        <label class="form-label">Genre Category</label>
+        <div class="form-input-wrapper">
+          <span class="form-input-icon">🏷️</span>
+          <select class="form-select" id="addGenre" style="padding-left: 42px;">
+            <option value="Fiction">Fiction</option>
+            <option value="Mythology & History">Mythology & History</option>
+            <option value="Philosophy & Spirituality">Philosophy & Spirituality</option>
+            <option value="Business & Self-Help">Business & Self-Help</option>
+            <option value="Science & Tech">Science & Tech</option>
+            <option value="Poetry & Classics">Poetry & Classics</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Language</label>
+        <div class="form-input-wrapper">
+          <span class="form-input-icon">🌐</span>
+          <input class="form-input" type="text" id="addLanguage" placeholder="e.g. Sanskrit">
+        </div>
+      </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div class="form-group">
+        <label class="form-label">ISBN Reference</label>
+        <div class="form-input-wrapper">
+          <span class="form-input-icon">🔑</span>
+          <input class="form-input" type="text" id="addIsbn" placeholder="e.g. 978-81-XXXX-XX-X">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Cover Icon Emoji</label>
+        <div class="form-input-wrapper">
+          <span class="form-input-icon">🎭</span>
+          <select class="form-select" id="addEmoji" style="padding-left: 42px;">
+            <option value="📚">📚 Books Pile</option>
+            <option value="✍️">✍️ Quill / Writing</option>
+            <option value="🧘">🧘 Meditating Yogi</option>
+            <option value="🏹">🏹 Bow & Arrow</option>
+            <option value="🚀">🚀 Launching Rocket</option>
+            <option value="🦚">🦚 Peacock Feather</option>
+            <option value="🌺">🌺 Red Hibiscus</option>
+            <option value="🕉️">🕉️ Om Symbol</option>
+            <option value="🐚">🐚 Conch Shell</option>
+            <option value="🌾">🌾 Rice Ears</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Cover Theme Color</label>
+      <div style="display: flex; gap: 10px; margin-top: 6px;" id="addColorGroup">
+        <label style="cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #f26f21; border: 2px solid white; box-shadow: 0 0 0 1px #ccc;">
+          <input type="radio" name="addColor" value="#f26f21" checked style="opacity: 0; position: absolute;">
+        </label>
+        <label style="cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #0d5c75; border: 2px solid white; box-shadow: 0 0 0 1px #ccc;">
+          <input type="radio" name="addColor" value="#0d5c75" style="opacity: 0; position: absolute;">
+        </label>
+        <label style="cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #1b7a43; border: 2px solid white; box-shadow: 0 0 0 1px #ccc;">
+          <input type="radio" name="addColor" value="#1b7a43" style="opacity: 0; position: absolute;">
+        </label>
+        <label style="cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #dfb236; border: 2px solid white; box-shadow: 0 0 0 1px #ccc;">
+          <input type="radio" name="addColor" value="#dfb236" style="opacity: 0; position: absolute;">
+        </label>
+        <label style="cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #5c1a3a; border: 2px solid white; box-shadow: 0 0 0 1px #ccc;">
+          <input type="radio" name="addColor" value="#5c1a3a" style="opacity: 0; position: absolute;">
+        </label>
+        <label style="cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #c23b22; border: 2px solid white; box-shadow: 0 0 0 1px #ccc;">
+          <input type="radio" name="addColor" value="#c23b22" style="opacity: 0; position: absolute;">
+        </label>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">E-Reader Page 1 Content</label>
+      <div class="form-input-wrapper">
+        <textarea class="form-input" id="addPreview1" placeholder="Type first page contents..." style="height: 80px; resize: none; font-family: var(--font-body); padding: 10px;"></textarea>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">E-Reader Page 2 Content</label>
+      <div class="form-input-wrapper">
+        <textarea class="form-input" id="addPreview2" placeholder="Type second page contents..." style="height: 80px; resize: none; font-family: var(--font-body); padding: 10px;"></textarea>
+      </div>
+    </div>
+
+    <button class="submit-btn issue-submit" onclick="saveNewBook(event)" style="margin-top: 10px;">Save Treatise to Catalog 💾</button>
+  </div>
+</div>
+
+<!-- ─── TOAST NOTIFICATION DOCK ─── -->
+<div class="notification" id="notification">
+  <span class="notif-icon" id="notifIcon"></span>
+  <span id="notifText"></span>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  © 2026 <span class="brand-name">The Book River</span> Digital Library &nbsp;·&nbsp; Proudly Indian Made &nbsp;·&nbsp; All rights reserved
+</footer>
+
+</body>
+</html>
